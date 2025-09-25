@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エアコンチェックリスト</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #2980b9;
+            margin-top: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #ecf0f1;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        input[type="checkbox"] {
+            transform: scale(1.5);
+            margin-right: 15px;
+        }
+        #complete-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #bdc3c7;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: not-allowed;
+            transition: background-color 0.3s, cursor 0.3s;
+        }
+        #complete-button.active {
+            background-color: #27ae60;
+            cursor: pointer;
+        }
+        #completion-message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #27ae60;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>エアコンチェックリスト</h1>
+
+    <h2>1. 買い替えor新規</h2>
+    <ul>
+        <li>買い替えか新規か <input type="checkbox" class="checklist-item"></li>
+        <li>買い替えの場合、使用年数（15年以上か） <input type="checkbox" class="checklist-item"></li>
+        <li>設置予定の住所に65歳以上の方がお住まいか <input type="checkbox" class="checklist-item"></li>
+    </ul>
+
+    <h2>2. 部屋と電源の確認</h2>
+    <ul>
+        <li>部屋の畳数（リビング用、寝室用など） <input type="checkbox" class="checklist-item"></li>
+        <li>200Vの電力があるか（14畳以上の場合） <input type="checkbox" class="checklist-item"></li>
+    </ul>
+
+    <h2>3. エアコン（室内機・室外機）の設置</h2>
+    <ul>
+        <li>室内機・室外機の設置階 <input type="checkbox" class="checklist-item"></li>
+        <li>高所作業（2階1階、3階1階）の場合、梯子を置けるスペースがあるか <input type="checkbox" class="checklist-item"></li>
+        <li>室外機地面置きの場合の幅 <input type="checkbox" class="checklist-item"></li>
+        <li>2段置きの場合、どちらの室外機を外すか <input type="checkbox" class="checklist-item"></li>
+        <li>配管の長さとカバーの有無 <input type="checkbox" class="checklist-item"></li>
+        <li>エアコンの下にカーテンレールや窓などがないか <input type="checkbox" class="checklist-item"></li>
+        <li>エアコン専用回路はあるか <input type="checkbox" class="checklist-item"></li>
+        <li>隠蔽配管か（壁に配管が埋まっているか） <input type="checkbox" class="checklist-item"></li>
+        <li>屋内で配管が貫通している場所はあるか <input type="checkbox" class="checklist-item"></li>
+        <li>新規の場合、壁に穴は空いているか <input type="checkbox" class="checklist-item"></li>
+        <li>穴がない場合、築年数（2006年9月より前か） <input type="checkbox" class="checklist-item"></li>
+    </ul>
+
+    <h2>4. 機種選び</h2>
+    <ul>
+        <li>機種の高さ、幅、室外機の大きさは大丈夫か <input type="checkbox" class="checklist-item"></li>
+    </ul>
+
+    <h2>5. 追加料金のお話</h2>
+    <ul>
+        <li>エアコン専用回路の工事費用 <input type="checkbox" class="checklist-item"></li>
+        <li>リビング用の場合、室外機を置く台を新しく設置する可能性 <input type="checkbox" class="checklist-item"></li>
+        <li>壁の強度不足によるタテサン使用の可能性 <input type="checkbox" class="checklist-item"></li>
+        <li>配管延長の可能性（室内、室外） <input type="checkbox" class="checklist-item"></li>
+        <li>配管カバーの曲がりや延長の可能性 <input type="checkbox" class="checklist-item"></li>
+        <li>カバー再利用の場合、劣化による新規になる可能性 <input type="checkbox" class="checklist-item"></li>
+        <li>コンセントの形違いによる交換の可能性 <input type="checkbox" class="checklist-item"></li>
+        <li>電源切替の可能性（100Vから200Vのエアコンにする場合） <input type="checkbox" class="checklist-item"></li>
+    </ul>
+
+    <button id="complete-button" disabled>確定</button>
+    <div id="completion-message">すべてのヒアリングが完了しました！</div>
+
+</div>
+
+<script>
+    const checkboxes = document.querySelectorAll('.checklist-item');
+    const completeButton = document.getElementById('complete-button');
+    const completionMessage = document.getElementById('completion-message');
+
+    function checkCompletion() {
+        const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+        if (allChecked) {
+            completeButton.classList.add('active');
+            completeButton.removeAttribute('disabled');
+        } else {
+            completeButton.classList.remove('active');
+            completeButton.setAttribute('disabled', 'disabled');
+        }
+    }
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', checkCompletion);
+    });
+
+    completeButton.addEventListener('click', () => {
+        if (completeButton.classList.contains('active')) {
+            completionMessage.style.display = 'block';
+            completeButton.style.display = 'none';
+        }
+    });
+
+    checkCompletion();
+</script>
+
+</body>
+</html>
